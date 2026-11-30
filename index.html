@@ -151,6 +151,12 @@
     @media(prefers-reduced-motion:reduce) {
       *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
     }
+
+    .agenda-list { list-style:none; padding:0; margin:0; }
+    .agenda-list li { display:grid; grid-template-columns:12rem 1fr; align-items:baseline; gap:16px; padding:12px 0; }
+    .agenda-list li + li { border-top:1px solid rgba(212,175,55,.35); }
+    .agenda-time { font:600 14px var(--mont); color:var(--red-dark); }
+    @media (max-width:600px) { .agenda-list li { grid-template-columns:1fr; gap:4px; } }
   </style>
 </head>
 <body>
@@ -245,6 +251,18 @@
           <p class="message-sign">With warm wishes · SKYN by Krirsan</p>
         </section>
       </div>
+
+      <section class="panel gold-card" aria-labelledby="agenda-title">
+        <p class="panel-kicker">Agenda</p>
+        <h3 class="panel-title font-khmer" lang="km" id="agenda-title">កម្មវិធីលម្អិត</h3>
+        <ol class="agenda-list">
+          <li><span class="agenda-time">5:12 PM – 12:12 AM</span><span class="font-khmer" lang="km">ទទួលស្វាគមន៍ភ្ញៀវកិត្តិយស និងថតរូបកម្សាន្ត</span></li>
+          <li><span class="agenda-time">7:00 PM – 7:15 PM</span><span class="font-khmer" lang="km">ប្រកាសបើកពិធីសម្ពោធជាផ្លូវការ</span></li>
+          <li><span class="agenda-time">7:15 PM – 7:30 PM</span><span class="font-khmer" lang="km">ការដើរបង្ហាញម៉ូដ ដើម្បីណែនាំម៉ាស៊ីនថែរក្សាសម្ផស្ស និងបច្ចេកវិទ្យាថ្មីៗ</span></li>
+          <li><span class="agenda-time">7:30 PM – 8:00 PM</span><span class="font-khmer" lang="km">លេងហ្គេម ប្តូរកាដូ និងចាប់ឆ្នោតឈ្នះរង្វាន់ពិសេស</span></li>
+          <li><span class="agenda-time">12:12 AM</span><span class="font-khmer" lang="km">រាំលេងកម្សាន្តជាមួយ 12:12 Club</span></li>
+        </ol>
+      </section>
 
       <footer class="footer">With love · SKYN by Krirsan · 12.12.2026</footer>
     </div>
