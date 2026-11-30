@@ -8,14 +8,14 @@
   <title>SKYN by Krirsan — Grand Opening</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family:Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream:#FDFBF7; --warmcream:#F7F2EB; --sand:#E6D5C3;
       --gold:#D4AF37; --gold-deep:#9A7B38; --bronze:#5C4A21;
       --charcoal:#2C2A29; --red:#9B2738; --red-dark:#681B2A; --red-soft:#F8E9E9;
-      --serif:'Playfair Display',Georgia,serif; --cinzel:'Cinzel',Georgia,serif;
-      --sans:'Poppins',sans-serif; --mont:'Montserrat',sans-serif; --khmer:'Kantumruy Pro',sans-serif;
+      --khmer:'Kantumruy Pro',sans-serif;
+      --serif:var(--khmer); --cinzel:var(--khmer); --sans:var(--khmer); --mont:var(--khmer);
     }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--cream); color:var(--charcoal); font-family:var(--sans); overflow-x:hidden; }
@@ -155,6 +155,8 @@
     .agenda-list { list-style:none; padding:0; margin:0; }
     .agenda-list li { display:grid; grid-template-columns:12rem 1fr; align-items:baseline; gap:16px; padding:12px 0; }
     .agenda-list li + li { border-top:1px solid rgba(212,175,55,.35); }
+    .agenda-translation { display:block; font-size:0.9em; line-height:1.5; color:#685c52; }
+    #agenda-title { line-height:1.6; }
     .agenda-time { font:600 14px var(--mont); color:var(--red-dark); }
     @media (max-width:600px) { .agenda-list li { grid-template-columns:1fr; gap:4px; } }
   </style>
@@ -256,11 +258,11 @@
         <p class="panel-kicker">Agenda</p>
         <h3 class="panel-title font-khmer" lang="km" id="agenda-title">កម្មវិធីលម្អិត</h3>
         <ol class="agenda-list">
-          <li><span class="agenda-time">5:12 PM – 12:12 AM</span><span class="font-khmer" lang="km">ទទួលស្វាគមន៍ភ្ញៀវកិត្តិយស និងថតរូបកម្សាន្ត</span></li>
-          <li><span class="agenda-time">7:00 PM – 7:15 PM</span><span class="font-khmer" lang="km">ប្រកាសបើកពិធីសម្ពោធជាផ្លូវការ</span></li>
-          <li><span class="agenda-time">7:15 PM – 7:30 PM</span><span class="font-khmer" lang="km">ការដើរបង្ហាញម៉ូដ ដើម្បីណែនាំម៉ាស៊ីនថែរក្សាសម្ផស្ស និងបច្ចេកវិទ្យាថ្មីៗ</span></li>
-          <li><span class="agenda-time">7:30 PM – 8:00 PM</span><span class="font-khmer" lang="km">លេងហ្គេម ប្តូរកាដូ និងចាប់ឆ្នោតឈ្នះរង្វាន់ពិសេស</span></li>
-          <li><span class="agenda-time">12:12 AM</span><span class="font-khmer" lang="km">រាំលេងកម្សាន្តជាមួយ 12:12 Club</span></li>
+          <li><span class="agenda-time">5:12 PM – 12:12 AM</span><span><span class="font-khmer" lang="km">ទទួលស្វាគមន៍ភ្ញៀវកិត្តិយស និងថតរូបកម្សាន្ត</span><span class="agenda-translation" lang="en">Guest reception and photos</span></span></li>
+          <li><span class="agenda-time">7:00 PM – 7:15 PM</span><span><span class="font-khmer" lang="km">ប្រកាសបើកពិធីសម្ពោធជាផ្លូវការ</span><span class="agenda-translation" lang="en">Official opening ceremony</span></span></li>
+          <li><span class="agenda-time">7:15 PM – 7:30 PM</span><span><span class="font-khmer" lang="km">ការដើរបង្ហាញម៉ូដ ដើម្បីណែនាំម៉ាស៊ីនថែរក្សាសម្ផស្ស និងបច្ចេកវិទ្យាថ្មីៗ</span><span class="agenda-translation" lang="en">Runway show introducing beauty devices and new technologies</span></span></li>
+          <li><span class="agenda-time">7:30 PM – 8:00 PM</span><span><span class="font-khmer" lang="km">លេងហ្គេម ប្តូរកាដូ និងចាប់ឆ្នោតឈ្នះរង្វាន់ពិសេស</span><span class="agenda-translation" lang="en">Games, gift exchange, and a special prize draw</span></span></li>
+          <li><span class="agenda-time">12:12 AM</span><span><span class="font-khmer" lang="km">រាំលេងកម្សាន្តជាមួយ 12:12 Club</span><span class="agenda-translation" lang="en">Dancing with 12:12 Club</span></span></li>
         </ol>
       </section>
 
