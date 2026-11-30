@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfbf7">
+  <meta name="description" content="An invitation to the soft opening of SKYN by Krirsan on December 12, 2026.">
+  <title>SKYN by Krirsan — Soft Opening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family:Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#FDFBF7; --warmcream:#F7F2EB; --sand:#E6D5C3;
+      --gold:#D4AF37; --gold-deep:#9A7B38; --bronze:#5C4A21;
+      --charcoal:#2C2A29; --red:#9B2738; --red-dark:#681B2A; --red-soft:#F8E9E9;
+      --serif:'Playfair Display',Georgia,serif; --cinzel:'Cinzel',Georgia,serif;
+      --sans:'Poppins',sans-serif; --mont:'Montserrat',sans-serif; --khmer:'Kantumruy Pro',sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--cream); color:var(--charcoal); font-family:var(--sans); overflow-x:hidden; }
+    button { font:inherit; }
+    .snow-layer { position:fixed; inset:0; z-index:35; overflow:hidden; pointer-events:none; }
+    .falling-item { position:absolute; top:-42px; left:var(--x); opacity:var(--opacity); animation:snowfall var(--duration) linear var(--delay) infinite; will-change:transform; }
+    .snowflake-dot { width:var(--size); height:var(--size); border-radius:50%; background:rgba(255,255,255,.96); box-shadow:0 0 5px rgba(104,27,42,.24); }
+    .snowflake-symbol { color:#fff; font:var(--size)/1 Georgia,serif; text-shadow:0 1px 4px rgba(104,27,42,.24); }
+    .falling-star { color:#D4AF37; font:var(--size)/1 Georgia,serif; text-shadow:0 1px 5px rgba(154,123,56,.3); }
+    .falling-ornament { width:var(--size); height:var(--size); border-radius:50%; background:radial-gradient(circle at 32% 26%,#fff 0 7%,#e6b7bb 15%,#a82f40 57%,#681b2a 100%); box-shadow:0 1px 5px rgba(83,26,36,.28); }
+    .falling-ornament::before { content:""; position:absolute; width:4px; height:4px; left:calc(50% - 2px); top:-4px; border:1px solid #c5a059; border-radius:2px 2px 0 0; }
+    .falling-ornament.gold { background:radial-gradient(circle at 32% 26%,#fff9df 0 8%,#efd88d 20%,#c59b37 60%,#8a6824 100%); }
+    .falling-ornament.white { background:radial-gradient(circle at 32% 26%,#fff 0 9%,#fff 26%,#e9e2d9 72%,#cfc6ba 100%); }
+    @keyframes snowfall { to { transform:translate3d(var(--drift),110vh,0) rotate(var(--spin)); } }
+    .gold-card { background:rgba(255,253,249,.94); backdrop-filter:blur(10px); border:1px solid rgba(212,175,55,.35); box-shadow:0 10px 30px rgba(92,74,33,.08); }
+    .gold-gradient-text { background:linear-gradient(135deg,#9B2738 0%,#C5A059 48%,#8B2535 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .font-playfair { font-family:var(--serif); }
+    .font-cinzel { font-family:var(--cinzel); }
+    .font-mont { font-family:var(--mont); }
+    .font-khmer { font-family:var(--khmer); line-height:1.8; }
+    .welcome-screen { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:22px; text-align:center; background:radial-gradient(#C5A059 1px,transparent 1px),radial-gradient(ellipse at 50% 30%,#fff 0%,#f6eee4 78%); background-size:24px 24px,100% 100%; transition:opacity .8s ease,visibility .8s ease; }
+    .welcome-screen::before,.welcome-screen::after { content:""; position:absolute; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,rgba(155,39,56,.12),transparent 70%); pointer-events:none; }
+    .welcome-screen::before { top:-40px; left:-40px; }
+    .welcome-screen::after { right:-50px; bottom:-55px; width:290px; height:290px; }
+    .welcome-card { position:relative; z-index:1; width:min(460px,100%); padding:34px 30px 30px; border-radius:28px; border:2px solid rgba(212,175,55,.55); background:rgba(255,253,249,.91); box-shadow:0 24px 70px rgba(92,74,33,.14); animation:float-card 4.5s ease-in-out infinite; }
+    @keyframes float-card { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+    .welcome-kicker { margin:0 0 8px; color:var(--gold-deep); font:600 10px var(--mont); letter-spacing:.25em; text-transform:uppercase; }
+    .logo { display:block; width:min(270px,78%); height:auto; margin:15px auto 18px; }
+    .welcome-title { margin:0; font:italic 600 clamp(35px,8vw,53px)/1.05 var(--serif); }
+    .welcome-subtitle { margin:10px 0 20px; color:var(--bronze); font:600 10px var(--cinzel); letter-spacing:.24em; text-transform:uppercase; }
+    .gold-rule { width:62px; height:1px; margin:0 auto 20px; background:var(--gold); opacity:.7; }
+    .welcome-date { display:inline-flex; flex-direction:column; gap:4px; margin:0 0 22px; padding:11px 24px; border:1px solid rgba(212,175,55,.44); border-radius:13px; background:linear-gradient(135deg,#fffdf9,#f8eeee); }
+    .welcome-date strong { color:var(--red); font:700 19px var(--mont); letter-spacing:.13em; }
+    .welcome-date span { color:var(--bronze); font:600 9px var(--mont); letter-spacing:.22em; text-transform:uppercase; }
+    .welcome-guest { margin:0 0 17px; padding:10px 14px; border:1px solid rgba(212,175,55,.4); border-radius:12px; background:rgba(255,255,255,.72); }
+    .welcome-guest-label { margin:0; color:#806f5b; font:600 8px var(--mont); letter-spacing:.2em; text-transform:uppercase; }
+    .welcome-guest-name { margin:2px 0 0; color:var(--charcoal); font:600 20px var(--serif); }
+    .open-button { width:100%; display:flex; align-items:center; justify-content:center; gap:12px; padding:15px 18px; color:white; border:0; border-radius:13px; background:linear-gradient(105deg,#7e1d2d,#b53b49 50%,#8f2434); box-shadow:0 9px 22px rgba(104,27,42,.2); font:600 11px var(--mont); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:filter .2s,transform .2s; }
+    .open-button:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .welcome-footer { margin:18px 0 0; color:#806f5b; font:500 9px var(--mont); letter-spacing:.16em; text-transform:uppercase; }
+    body.invitation-open .welcome-screen { opacity:0; visibility:hidden; pointer-events:none; }
+    #main-content { min-height:100vh; padding:30px 18px 40px; opacity:0; visibility:hidden; transition:opacity 1s ease; }
+    body.invitation-open #main-content { opacity:1; visibility:visible; }
+    .main-wrap { width:min(1050px,100%); margin:0 auto; display:grid; gap:18px; position:relative; z-index:1; }
+    .hero-card { overflow:hidden; border-radius:28px; }
+    .hero-art { position:relative; isolation:isolate; min-height:600px; padding:36px clamp(20px,5vw,58px) 30px; display:flex; flex-direction:column; justify-content:space-between; text-align:center; overflow:hidden; background:linear-gradient(145deg,#f7eee3 0%,#fffdf9 50%,#efdbbc 100%); }
+    .hero-art::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 15% 8%,rgba(155,39,56,.13),transparent 34%),radial-gradient(ellipse at 90% 90%,rgba(212,175,55,.2),transparent 36%),linear-gradient(0deg,rgba(253,251,247,.92),transparent 42%,rgba(253,251,247,.28)); }
+    .hero-art::after { content:""; position:absolute; inset:14px; z-index:-1; border:1px solid rgba(154,123,56,.34); border-radius:20px; pointer-events:none; }
+    .pine-branch { position:absolute; top:-8px; width:min(27vw,265px); color:#9A7B38; opacity:.52; pointer-events:none; }
+    .pine-left { left:-6px; }
+    .pine-right { right:-6px; transform:scaleX(-1); }
+    .hero-head { position:relative; z-index:1; padding-top:8px; }
+    .eyebrow { margin:0; color:#7C6B50; font:600 10px var(--mont); letter-spacing:.32em; text-transform:uppercase; }
+    .hero-brand { display:block; width:min(290px,64vw); margin:14px auto 9px; }
+    .hero-heading { margin:0; color:var(--red); font:italic 600 clamp(42px,8vw,76px)/1 var(--serif); }
+    .hero-subheading { margin:9px 0 0; color:var(--bronze); font:600 10px var(--cinzel); letter-spacing:.25em; text-transform:uppercase; }
+    .hero-tagline { display:flex; justify-content:center; flex-wrap:wrap; gap:7px 12px; margin-top:15px; color:#806f5b; font:500 9px var(--mont); letter-spacing:.15em; text-transform:uppercase; }
+    .guest-badge { position:relative; z-index:1; width:min(500px,90%); margin:auto auto 28px; padding:13px 16px 11px; border:1px solid rgba(212,175,55,.5); border-radius:16px; background:rgba(255,255,255,.84); box-shadow:0 7px 23px rgba(92,74,33,.08); backdrop-filter:blur(8px); }
+    .guest-badge-label { margin:0; color:#806f5b; font:600 9px var(--mont); letter-spacing:.22em; text-transform:uppercase; }
+    .guest-name { margin:3px 0 0; color:var(--red-dark); font:italic 600 clamp(22px,5vw,31px) var(--serif); }
+    .hero-date-line { position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 13px; width:max-content; max-width:100%; margin:0 auto; padding:11px 16px; border:1px solid rgba(212,175,55,.42); border-radius:13px; background:rgba(255,255,255,.88); color:var(--bronze); font:600 9px var(--mont); letter-spacing:.1em; }
+    .hero-date-line strong { color:var(--red); font-size:11px; letter-spacing:.13em; }
+    .section-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; }
+    .panel { padding:23px; border-radius:22px; }
+    .panel-kicker { margin:0 0 6px; text-align:center; color:var(--gold-deep); font:600 9px var(--mont); letter-spacing:.24em; text-transform:uppercase; }
+    .panel-title { margin:0 0 17px; text-align:center; color:var(--red-dark); font:600 26px/1.1 var(--serif); }
+    .date-panel { padding:21px; border:1px solid rgba(212,175,55,.4); border-radius:18px; background:linear-gradient(110deg,#f9f0e3,#fffdfa 50%,#f7e9e8); text-align:center; }
+    .date-panel-label { margin:0; color:var(--gold-deep); font:600 9px var(--mont); letter-spacing:.2em; text-transform:uppercase; }
+    .date-large { margin:8px 0 3px; color:var(--red-dark); font:700 clamp(42px,8vw,62px)/1 var(--mont); letter-spacing:.035em; font-variant-numeric:lining-nums; }
+    .date-weekday { display:inline-block; padding:5px 11px; border-radius:999px; background:rgba(155,39,56,.08); color:var(--red); font:600 10px var(--mont); letter-spacing:.11em; }
+    .facts { display:grid; gap:10px; margin-top:15px; }
+    .fact { display:grid; grid-template-columns:38px 1fr; align-items:center; gap:11px; padding:12px; border:1px solid rgba(212,175,55,.22); border-radius:14px; background:rgba(255,255,255,.75); }
+    .fact-icon { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:var(--red); background:#f8eeee; }
+    .fact-icon svg { width:18px; height:18px; }
+    .fact-label { display:block; color:#907950; font:600 8px var(--mont); letter-spacing:.2em; text-transform:uppercase; }
+    .fact-value { display:block; margin-top:3px; color:var(--charcoal); font:500 13px var(--sans); }
+    .fact-address { display:block; margin-top:4px; color:var(--muted); font:400 11px/1.55 var(--sans); }
+    .directions-link { display:inline-flex; align-items:center; gap:5px; margin-top:7px; color:var(--red); font:600 9px var(--mont); letter-spacing:.08em; text-decoration:none; }
+    .directions-link:hover { text-decoration:underline; }
+    .guest-message { display:flex; flex-direction:column; justify-content:center; text-align:center; }
+    .heart-icon { width:42px; height:42px; display:grid; place-items:center; margin:0 auto 12px; border-radius:50%; color:var(--red); background:#fbefef; }
+    .heart-icon svg { width:20px; height:20px; }
+    .message-title { margin:0 0 12px; color:var(--red-dark); font:600 25px/1.15 var(--serif); }
+    .message-en { margin:0; color:#5C4A21; font:400 14px/1.7 var(--serif); }
+    .message-kh { margin:11px 0 0; color:#675b4e; font:400 12px/1.9 var(--khmer); }
+    .message-sign { margin:16px 0 0; color:var(--gold-deep); font:600 9px var(--mont); letter-spacing:.16em; text-transform:uppercase; }
+    .footer { padding:4px 10px 0; text-align:center; color:#806f5b; font:500 9px var(--mont); letter-spacing:.19em; text-transform:uppercase; }
+    .music-toggle { position:fixed; z-index:46; top:15px; right:16px; display:flex; align-items:center; gap:8px; padding:10px 13px; border:1px solid rgba(212,175,55,.55); border-radius:999px; background:rgba(255,253,249,.94); color:var(--red-dark); box-shadow:0 5px 18px rgba(92,74,33,.12); font:600 9px var(--mont); letter-spacing:.11em; text-transform:uppercase; cursor:pointer; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s,transform .2s,visibility .2s; }
+    body.invitation-open .music-toggle { opacity:1; visibility:visible; pointer-events:auto; }
+    .music-toggle:disabled { opacity:.55; cursor:wait; }
+    .music-state-icon { display:grid; width:15px; height:15px; place-items:center; color:var(--gold-deep); }
+    .music-state-icon svg { display:block; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .music-on-icon { display:none!important; }
+    .music-toggle[aria-pressed="true"] .music-on-icon { display:block!important; }
+    .music-toggle[aria-pressed="true"] .music-off-icon { display:none!important; }
+    .link-admin { display:none; position:fixed; z-index:45; right:18px; bottom:18px; border:1px solid var(--gold); border-radius:999px; padding:12px 16px; background:linear-gradient(110deg,#7e1d2d,#a82f40); color:white; box-shadow:0 8px 25px rgba(104,27,42,.22); font:600 10px var(--mont); letter-spacing:.08em; cursor:pointer; }
+    body.manage-on .link-admin { display:block; }
+    .manager { display:none; position:fixed; inset:0; z-index:60; align-items:center; justify-content:center; padding:18px; background:rgba(44,42,41,.58); backdrop-filter:blur(7px); }
+    .manager.open { display:flex; }
+    .manager-card { width:min(560px,100%); max-height:90vh; overflow:auto; padding:24px; border-radius:22px; background:var(--cream); border:1px solid rgba(212,175,55,.58); box-shadow:0 22px 70px rgba(0,0,0,.25); }
+    .manager-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+    .manager-title { margin:0; color:var(--red-dark); font:600 28px var(--serif); }
+    .manager-copy { margin:5px 0 17px; color:#6e6258; font-size:12px; line-height:1.5; }
+    .close-manager { width:34px; height:34px; border:1px solid rgba(212,175,55,.4); border-radius:50%; background:#fff; color:var(--red-dark); font-size:20px; cursor:pointer; }
+    .manager label { display:block; margin-bottom:6px; color:var(--gold-deep); font:600 9px var(--mont); letter-spacing:.18em; text-transform:uppercase; }
+    .manager textarea { width:100%; min-height:110px; padding:12px; border:1px solid rgba(212,175,55,.45); border-radius:12px; background:#fff; color:var(--charcoal); font:13px/1.7 var(--sans); outline-color:var(--gold); resize:vertical; }
+    .generate-button { margin:11px 0 16px; padding:12px 16px; border:0; border-radius:10px; background:linear-gradient(100deg,#7e1d2d,#ae3243); color:white; font:600 10px var(--mont); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+    .links-output { display:grid; gap:8px; }
+    .guest-link { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; padding:9px 10px; border:1px solid rgba(212,175,55,.3); border-radius:11px; background:white; }
+    .guest-link strong { display:block; color:var(--red-dark); font-size:12px; }
+    .guest-link small { display:block; overflow:hidden; color:#766d60; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+    .copy-link { padding:8px 10px; border:1px solid rgba(212,175,55,.55); border-radius:8px; background:#fffaf0; color:var(--bronze); font:600 9px var(--mont); cursor:pointer; }
+    .copy-status { min-height:18px; color:var(--red); font-size:11px; }
+    @media(max-width:720px) {
+      #main-content { padding:14px 12px 30px; }
+      .welcome-card { padding:28px 22px 23px; }
+      .hero-art { min-height:0; padding:27px 17px 23px; justify-content:flex-start; gap:17px; }
+      .hero-head { padding-top:3px; }
+      .hero-brand { width:min(230px,62vw); margin:8px auto 4px; }
+      .hero-heading { font-size:clamp(38px,8vw,56px); }
+      .hero-subheading { margin-top:6px; }
+      .hero-tagline { margin-top:10px; }
+      .guest-badge { margin:0 auto; }
+      .hero-date-line { margin:0 auto; }
+      .pine-branch { width:36vw; opacity:.43; }
+      .hero-date-line { gap:5px 9px; padding:9px 11px; font-size:8px; }
+      .section-grid { grid-template-columns:1fr; }
+      .panel { padding:18px; }
+      .guest-message { min-height:220px; }
+      .message-kh { font-size:11px; }
+      .music-toggle { top:10px; right:10px; padding:9px 11px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snow" aria-hidden="true"></div>
+
+  <section class="welcome-screen" id="welcome-screen" aria-label="Invitation welcome screen">
+    <div class="welcome-card">
+      <p class="welcome-kicker font-khmer">សូមគោរពអញ្ជើញ · You're Invited</p>
+      <img class="logo" src="./assets/skyn-logo.png" alt="SKYN logo">
+      <h1 class="welcome-title gold-gradient-text">Soft Opening</h1>
+      <p class="welcome-subtitle">Celebrating a New Beginning</p>
+      <div class="gold-rule"></div>
+      <div class="welcome-date">
+        <strong>12 · 12 · 2026</strong>
+        <span>Saturday · A New Beginning</span>
+      </div>
+      <div class="welcome-guest">
+        <p class="welcome-guest-label font-khmer">ជូនចំពោះ · Dear</p>
+        <p class="welcome-guest-name" id="welcome-guest">Guest Name</p>
+      </div>
+      <button class="open-button" type="button" onclick="openInvitation()">
+        <span class="font-khmer">បើកធៀបអញ្ជើញ</span><span aria-hidden="true">|</span><span>Open Invitation</span>
+      </button>
+      <p class="welcome-footer">SKYN by Krirsan · A festive beginning</p>
+    </div>
+  </section>
+
+  <main id="main-content" aria-hidden="true">
+    <div class="main-wrap">
+      <section class="hero-card gold-card" aria-label="Personalized invitation">
+        <div class="hero-art">
+          <svg class="pine-branch pine-left" viewBox="0 0 310 230" fill="none" aria-hidden="true">
+            <path d="M4 0c56 40 94 88 151 169" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M48 28 19 18m52 34L38 42m55 31L55 59m59 31L77 79m60 30-39-17m59 38-34-9m49 32-34-5m46 24-29-2M17 15l-3 28m23-9-1 28m30-6-7 31m26-14-9 31m28-12-9 33m31-13-12 33m34-12-15 34m37-13-20 31" stroke="currentColor" stroke-width="1"/>
+            <circle cx="15" cy="13" r="4" fill="#9B2738"/><circle cx="65" cy="47" r="3" fill="#D4AF37"/>
+          </svg>
+          <svg class="pine-branch pine-right" viewBox="0 0 310 230" fill="none" aria-hidden="true">
+            <path d="M4 0c56 40 94 88 151 169" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M48 28 19 18m52 34L38 42m55 31L55 59m59 31L77 79m60 30-39-17m59 38-34-9m49 32-34-5m46 24-29-2M17 15l-3 28m23-9-1 28m30-6-7 31m26-14-9 31m28-12-9 33m31-13-12 33m34-12-15 34m37-13-20 31" stroke="currentColor" stroke-width="1"/>
+            <circle cx="15" cy="13" r="4" fill="#9B2738"/><circle cx="65" cy="47" r="3" fill="#D4AF37"/>
+          </svg>
+          <div class="hero-head">
+            <p class="eyebrow">You're Invited</p>
+            <img class="hero-brand" src="./assets/skyn-logo.png" alt="SKYN logo">
+            <h2 class="hero-heading">Soft Opening</h2>
+            <p class="hero-subheading">A New Beginning</p>
+            <div class="hero-tagline"><span>New Beginnings</span><span>•</span><span>Warm Wishes</span><span>•</span><span>Beautiful Moments</span></div>
+          </div>
+          <div class="guest-badge">
+            <p class="guest-badge-label font-khmer">ជូនចំពោះ · Dear</p>
+            <p class="guest-name" id="hero-guest">Guest Name</p>
+          </div>
+          <div class="hero-date-line">
+            <span>SATURDAY</span><strong>12 · 12 · 2026</strong><span>SOFT OPENING</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-grid">
+        <section class="panel gold-card" aria-labelledby="event-title">
+          <p class="panel-kicker font-khmer">ព័ត៌មានលម្អិតនៃកម្មវិធី</p>
+          <h3 class="panel-title" id="event-title">Event Details</h3>
+          <div class="date-panel">
+            <p class="date-panel-label">A special date to celebrate</p>
+            <p class="date-large">12 · 12</p>
+            <span class="date-weekday">SATURDAY · DECEMBER 2026</span>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span>
+              <span><span class="fact-label">Time</span><span class="fact-value">12:12 PM – 12:12 AM</span></span>
+            </div>
+            <div class="fact">
+              <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg></span>
+              <span>
+                <span class="fact-label">Location</span>
+                <span class="fact-value">Kirirsan Group Building</span>
+                <span class="fact-address">Kirisan Group, 64 Preah Sihanouk Blvd (274), Phnom Penh 12301</span>
+                <a class="directions-link" href="https://maps.app.goo.gl/hy5APAnmDUUtMC278" target="_blank" rel="noopener noreferrer">
+                  <span>Get Directions</span><span aria-hidden="true">↗</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel gold-card guest-message" aria-labelledby="message-title">
+          <div class="heart-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div>
+          <h3 class="message-title" id="message-title">Celebrate a beautiful beginning</h3>
+          <p class="message-en">A new space, a fresh beginning, and moments worth celebrating. We’d be delighted to welcome you as SKYN by Krirsan begins a new chapter.</p>
+          <p class="message-kh">សូមអញ្ជើញចូលរួមអបអរសាទរពិធីបើកដំណើរការសាកល្បង SKYN by Krirsan។</p>
+          <p class="message-sign">With warm wishes · SKYN by Krirsan</p>
+        </section>
+      </div>
+
+      <footer class="footer">With love · SKYN by Krirsan · 12.12.2026</footer>
+    </div>
+  </main>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
+    <span class="music-state-icon" aria-hidden="true">
+      <svg class="music-off-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+      <svg class="music-on-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+    </span><span id="music-label">Music Off</span>
+  </button>
+  <audio id="background-music" src="./assets/christmas-background.mp3" preload="none" loop aria-hidden="true"></audio>
+  <button class="link-admin" id="open-manager" type="button">Guest links</button>
+  <section class="manager" id="manager" role="dialog" aria-modal="true" aria-labelledby="manager-title">
+    <div class="manager-card">
+      <div class="manager-head">
+        <div><h2 class="manager-title" id="manager-title">Personal invitations</h2><p class="manager-copy">Enter one guest name per line. Each guest gets their own link.</p></div>
+        <button class="close-manager" id="close-manager" type="button" aria-label="Close">×</button>
+      </div>
+      <label for="guest-names">Guest names</label>
+      <textarea id="guest-names" placeholder="Sophea&#10;Dara&#10;Malis"></textarea>
+      <button class="generate-button" id="generate-links" type="button">Create guest links</button>
+      <div class="links-output" id="links-output" aria-live="polite"></div>
+      <div class="copy-status" id="copy-status"></div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var snowLayer = document.getElementById("snow");
+      function addFallingItem(className, symbol, minSize, maxSize, opacity) {
+        var item = document.createElement("span");
+        item.className = "falling-item " + className;
+        if (symbol) item.textContent = symbol;
+        item.style.setProperty("--x", (Math.random() * 100).toFixed(2) + "vw");
+        item.style.setProperty("--size", (minSize + Math.random() * (maxSize - minSize)).toFixed(1) + "px");
+        item.style.setProperty("--duration", (8 + Math.random() * 13).toFixed(1) + "s");
+        item.style.setProperty("--delay", (-Math.random() * 20).toFixed(1) + "s");
+        item.style.setProperty("--drift", ((Math.random() - .5) * 110).toFixed(0) + "px");
+        item.style.setProperty("--spin", ((Math.random() - .5) * 260).toFixed(0) + "deg");
+        item.style.setProperty("--opacity", opacity[0] + Math.random() * (opacity[1] - opacity[0]));
+        snowLayer.appendChild(item);
+      }
+      for (var i = 0; i < 34; i++) addFallingItem("snowflake-dot", "", 2, 4.5, [.42, .82]);
+      for (var j = 0; j < 14; j++) addFallingItem("snowflake-symbol", "❄", 12, 21, [.32, .65]);
+      for (var k = 0; k < 8; k++) addFallingItem("falling-star", "✦", 10, 17, [.38, .72]);
+      for (var n = 0; n < 10; n++) {
+        var ornamentClass = n % 3 === 0 ? "gold" : n % 3 === 1 ? "white" : "";
+        addFallingItem("falling-ornament" + (ornamentClass ? " " + ornamentClass : ""), "", 7, 12, [.45, .76]);
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var guest = (params.get("guest") || "").trim();
+      if (guest) {
+        document.getElementById("welcome-guest").textContent = guest;
+        document.getElementById("hero-guest").textContent = guest;
+        document.title = "For " + guest + " · SKYN by Krirsan";
+      }
+      if (params.get("manage") === "1") document.body.classList.add("manage-on");
+
+      var musicEnabled = false;
+      var musicButton = document.getElementById("music-toggle");
+      var musicAudio = document.getElementById("background-music");
+      musicAudio.volume = .4;
+      function setMusicButton(on) {
+        musicEnabled = on;
+        document.getElementById("music-label").textContent = on ? "Music On" : "Music Off";
+        musicButton.setAttribute("aria-pressed", on ? "true" : "false");
+        musicButton.setAttribute("aria-label", on ? "Pause background music" : "Play background music");
+      }
+      function startMusic() {
+        musicAudio.play().catch(function () { setMusicButton(false); });
+      }
+      musicAudio.addEventListener("play", function () { setMusicButton(true); });
+      musicAudio.addEventListener("pause", function () { setMusicButton(false); });
+      musicAudio.addEventListener("error", function () {
+        musicEnabled = false;
+        document.getElementById("music-label").textContent = "Music unavailable";
+        musicButton.setAttribute("aria-pressed", "false");
+        musicButton.setAttribute("aria-label", "Background music unavailable");
+      });
+      musicButton.addEventListener("click", function () {
+        if (musicEnabled) {
+          musicAudio.pause();
+          return;
+        }
+        startMusic();
+      });
+
+      window.openInvitation = function () {
+        document.body.classList.add("invitation-open");
+        document.getElementById("main-content").setAttribute("aria-hidden", "false");
+        document.getElementById("welcome-screen").setAttribute("aria-hidden", "true");
+        startMusic();
+      };
+
+      var manager = document.getElementById("manager");
+      document.getElementById("open-manager").addEventListener("click", function () { manager.classList.add("open"); });
+      document.getElementById("close-manager").addEventListener("click", function () { manager.classList.remove("open"); });
+      manager.addEventListener("click", function (event) { if (event.target === manager) manager.classList.remove("open"); });
+      document.getElementById("generate-links").addEventListener("click", function () {
+        var names = document.getElementById("guest-names").value.split(/\r?\n/).map(function (name) { return name.trim(); }).filter(Boolean);
+        var output = document.getElementById("links-output");
+        var status = document.getElementById("copy-status");
+        output.replaceChildren();
+        status.textContent = "";
+        if (!names.length) { status.textContent = "Add at least one guest name."; return; }
+        names.forEach(function (name) {
+          var url = new URL(window.location.href);
+          url.searchParams.delete("manage");
+          url.searchParams.set("guest", name);
+          var row = document.createElement("div");
+          row.className = "guest-link";
+          var info = document.createElement("div");
+          var label = document.createElement("strong");
+          label.textContent = name;
+          var link = document.createElement("small");
+          link.textContent = url.toString();
+          var copy = document.createElement("button");
+          copy.className = "copy-link";
+          copy.type = "button";
+          copy.textContent = "Copy link";
+          copy.addEventListener("click", function () {
+            navigator.clipboard.writeText(url.toString()).then(function () {
+              status.textContent = "Copied " + name + "'s link.";
+              copy.textContent = "Copied";
+            }).catch(function () {
+              status.textContent = "Copy unavailable. Select and copy the link shown.";
+            });
+          });
+          info.append(label, link);
+          row.append(info, copy);
+          output.append(row);
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
