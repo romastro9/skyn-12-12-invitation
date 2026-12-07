@@ -175,9 +175,9 @@
         <strong>12 · 12 · 2026</strong>
         <span>Saturday · A New Beginning</span>
       </div>
-      <div class="welcome-guest">
+      <div class="welcome-guest" hidden>
         <p class="welcome-guest-label font-khmer">ជូនចំពោះ · Dear</p>
-        <p class="welcome-guest-name" id="welcome-guest">Guest Name</p>
+        <p class="welcome-guest-name" id="welcome-guest"></p>
       </div>
       <button class="open-button" type="button" onclick="openInvitation()">
         <span class="font-khmer">បើកធៀបអញ្ជើញ</span><span aria-hidden="true">|</span><span>Open Invitation</span>
@@ -207,9 +207,9 @@
             <p class="hero-subheading">A New Beginning</p>
             <div class="hero-tagline"><span>New Beginnings</span><span>•</span><span>Warm Wishes</span><span>•</span><span>Beautiful Moments</span></div>
           </div>
-          <div class="guest-badge">
+          <div class="guest-badge" hidden>
             <p class="guest-badge-label font-khmer">ជូនចំពោះ · Dear</p>
-            <p class="guest-name" id="hero-guest">Guest Name</p>
+            <p class="guest-name" id="hero-guest"></p>
           </div>
           <div class="hero-date-line">
             <span>SATURDAY</span><strong>12 · 12 · 2026</strong><span>GRAND OPENING</span>
@@ -321,6 +321,8 @@
       if (guest) {
         document.getElementById("welcome-guest").textContent = guest;
         document.getElementById("hero-guest").textContent = guest;
+        document.querySelector(".welcome-guest").hidden = false;
+        document.querySelector(".guest-badge").hidden = false;
         document.title = "For " + guest + " · SKYN by Krirsan";
       }
       if (params.get("manage") === "1") document.body.classList.add("manage-on");
