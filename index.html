@@ -50,9 +50,6 @@
     .welcome-date { display:inline-flex; flex-direction:column; gap:4px; margin:0 0 22px; padding:11px 24px; border:1px solid rgba(212,175,55,.44); border-radius:13px; background:linear-gradient(135deg,#fffdf9,#f8eeee); }
     .welcome-date strong { color:var(--red); font:700 19px var(--mont); letter-spacing:.13em; }
     .welcome-date span { color:var(--bronze); font:600 9px var(--mont); letter-spacing:.22em; text-transform:uppercase; }
-    .welcome-guest { margin:0 0 17px; padding:10px 14px; border:1px solid rgba(212,175,55,.4); border-radius:12px; background:rgba(255,255,255,.72); }
-    .welcome-guest-label { margin:0; color:#806f5b; font:600 8px var(--mont); letter-spacing:.2em; text-transform:uppercase; }
-    .welcome-guest-name { margin:2px 0 0; color:var(--charcoal); font:600 20px var(--serif); }
     .open-button { width:100%; display:flex; align-items:center; justify-content:center; gap:12px; padding:15px 18px; color:white; border:0; border-radius:13px; background:linear-gradient(105deg,#7e1d2d,#b53b49 50%,#8f2434); box-shadow:0 9px 22px rgba(104,27,42,.2); font:600 11px var(--mont); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:filter .2s,transform .2s; }
     .open-button:hover { filter:brightness(1.08); transform:translateY(-1px); }
     .welcome-footer { margin:18px 0 0; color:#806f5b; font:500 9px var(--mont); letter-spacing:.16em; text-transform:uppercase; }
@@ -174,10 +171,6 @@
       <div class="welcome-date">
         <strong>12 · 12 · 2026</strong>
         <span>Saturday · A New Beginning</span>
-      </div>
-      <div class="welcome-guest" hidden>
-        <p class="welcome-guest-label font-khmer">ជូនចំពោះ · Dear</p>
-        <p class="welcome-guest-name" id="welcome-guest"></p>
       </div>
       <button class="open-button" type="button" onclick="openInvitation()">
         <span class="font-khmer">បើកធៀបអញ្ជើញ</span><span aria-hidden="true">|</span><span>Open Invitation</span>
@@ -319,9 +312,7 @@
       var params = new URLSearchParams(window.location.search);
       var guest = (params.get("guest") || "").trim();
       if (guest) {
-        document.getElementById("welcome-guest").textContent = guest;
         document.getElementById("hero-guest").textContent = guest;
-        document.querySelector(".welcome-guest").hidden = false;
         document.querySelector(".guest-badge").hidden = false;
         document.title = "For " + guest + " · SKYN by Krirsan";
       }
